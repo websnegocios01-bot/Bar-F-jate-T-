@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bar Fíjate Tú · Tapas & Pinchos · Abrera</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── CURSOR ─── */
+*{cursor:none!important;}
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:#d4a017;border-radius:50%;
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:transform .12s ease,background .2s ease;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid rgba(212,160,23,0.55);
+  border-radius:50%;
+  pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:width .35s ease,height .35s ease,border-color .35s ease,transform .08s ease;
+}
+body.hovering #cursor{transform:translate(-50%,-50%) scale(2.2);background:#fff;}
+body.hovering #cursor-ring{width:56px;height:56px;border-color:rgba(212,160,23,0.9);}
+
+/* ─── LOADER ─── */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:#0c0a07;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:28px;
+  transition:opacity .6s ease;
+}
+#loader.out{opacity:0;pointer-events:none;}
+.loader-logo{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,7vw,72px);
+  font-weight:900;color:#fff;
+  letter-spacing:.08em;
+  animation:pulseIn 1.2s ease both;
+}
+.loader-logo span{color:#d4a017;}
+.loader-bar-wrap{
+  width:220px;height:2px;
+  background:rgba(255,255,255,.1);
+  border-radius:2px;overflow:hidden;
+}
+.loader-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#d4a017,#f0c840);
+  border-radius:2px;
+  transition:width .04s linear;
+}
+.loader-tagline{
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:300;
+  color:rgba(255,255,255,.35);
+  letter-spacing:.25em;text-transform:uppercase;
+  animation:fadeIn .8s .5s ease both;
+}
+@keyframes pulseIn{
+  0%{opacity:0;transform:scale(.85);}
+  60%{opacity:1;transform:scale(1.04);}
+  100%{transform:scale(1);}
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ─── VARIABLES & BASE ─── */
+:root{
+  --black:#0c0a07;
+  --dark:#131009;
+  --surface:#1a1710;
+  --surface2:#221f16;
+  --gold:#d4a017;
+  --gold2:#f0c840;
+  --amber:#c97d12;
+  --cream:#f7f2e8;
+  --text:#e8e0ce;
+  --muted:rgba(232,224,206,.45);
+  --border:rgba(255,255,255,.07);
+  --red:#c0392b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--black);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 60px;
+  background:rgba(12,10,7,0);
+  backdrop-filter:blur(0px);
+  border-bottom:1px solid transparent;
+  transition:all .4s ease;
+}
+nav.scrolled{
+  background:rgba(12,10,7,.92);
+  backdrop-filter:blur(20px);
+  border-bottom-color:var(--border);
+  padding:14px 60px;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:18px;font-weight:700;
+  color:#fff;letter-spacing:.06em;
+}
+.nav-logo span{color:var(--gold);}
+nav ul{list-style:none;display:flex;gap:36px;}
+nav a{
+  text-decoration:none;color:var(--muted);
+  font-size:12px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;
+  transition:color .2s;
+}
+nav a:hover{color:var(--gold2);}
+.nav-cta{
+  background:var(--gold)!important;
+  color:var(--black)!important;
+  padding:9px 24px!important;border-radius:3px!important;
+  font-weight:600!important;
+  transition:background .2s!important;
+}
+.nav-cta:hover{background:var(--gold2)!important;}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;
+  overflow:hidden;
+  background:var(--black);
+}
+.hero-grain{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.04'/%3E%3C/svg%3E");
+  z-index:1;
+}
+.hero-glow{
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(212,160,23,.08) 0%,transparent 70%);
+  top:50%;left:20%;transform:translate(-50%,-50%);
+  animation:glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1);}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.15);}
+}
+.hero-bg-text{
+  position:absolute;right:-30px;top:50%;
+  transform:translateY(-50%);
+  font-family:'Playfair Display',serif;
+  font-size:clamp(180px,25vw,340px);
+  font-weight:900;font-style:italic;
+  color:rgba(212,160,23,.03);
+  pointer-events:none;user-select:none;
+  line-height:1;letter-spacing:-.02em;
+  z-index:0;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1200px;margin:0 auto;
+  padding:140px 60px 80px;
+  display:grid;grid-template-columns:1fr 420px;
+  gap:80px;align-items:center;
+  width:100%;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(212,160,23,.1);
+  border:1px solid rgba(212,160,23,.25);
+  color:var(--gold2);
+  font-size:10px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;
+  padding:8px 20px;border-radius:30px;
+  margin-bottom:36px;
+  animation:slideUp .8s ease both;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,7vw,96px);
+  font-weight:900;line-height:.92;
+  color:#fff;letter-spacing:-.01em;
+  margin-bottom:14px;
+  animation:slideUp .8s .1s ease both;
+}
+.hero-title em{
+  font-style:italic;
+  color:var(--gold);
+  display:block;
+}
+.hero-desc{
+  font-size:16px;color:var(--muted);
+  line-height:1.8;max-width:480px;
+  margin-bottom:44px;
+  font-weight:300;
+  animation:slideUp .8s .2s ease both;
+}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:slideUp .8s .3s ease both;
+}
+.btn-gold{
+  background:var(--gold);color:var(--black);
+  padding:14px 36px;border-radius:3px;
+  text-decoration:none;font-weight:600;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  transition:all .25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 32px rgba(212,160,23,.35);}
+.btn-outline{
+  border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.75);
+  padding:14px 36px;border-radius:3px;
+  text-decoration:none;font-weight:400;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  transition:all .25s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold2);}
+
+/* HERO CARD */
+.hero-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;padding:36px;
+  animation:slideUp .8s .35s ease both;
+}
+.hcard-rating{
+  display:flex;align-items:baseline;gap:10px;
+  margin-bottom:18px;
+}
+.hcard-num{
+  font-family:'Playfair Display',serif;
+  font-size:52px;font-weight:700;color:#fff;line-height:1;
+}
+.hcard-stars{color:var(--gold);font-size:16px;letter-spacing:3px;}
+.hcard-count{font-size:12px;color:var(--muted);margin-top:4px;}
+.hcard-divider{height:1px;background:var(--border);margin:20px 0;}
+.hcard-info{display:flex;flex-direction:column;gap:12px;}
+.hcard-row{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text);}
+.hcard-icon{
+  width:32px;height:32px;
+  background:rgba(212,160,23,.1);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.hcard-label{font-size:11px;color:var(--muted);}
+
+/* ─── TICKER ─── */
+.ticker-wrap{
+  background:var(--gold);
+  padding:14px 0;overflow:hidden;
+  border-top:none;border-bottom:none;
+  position:relative;
+}
+.ticker-track{
+  display:flex;gap:0;
+  animation:ticker 25s linear infinite;
+  width:max-content;
+}
+.ticker-item{
+  font-size:12px;font-weight:600;
+  color:var(--black);
+  letter-spacing:.18em;text-transform:uppercase;
+  white-space:nowrap;
+  padding:0 40px;
+  display:flex;align-items:center;gap:16px;
+}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:rgba(0,0,0,.3);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ─── SECTIONS BASE ─── */
+section{padding:100px 60px;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-eyebrow{
+  font-size:10px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+  display:flex;align-items:center;gap:14px;
+}
+.section-eyebrow::before{
+  content:'';width:28px;height:1px;
+  background:rgba(212,160,23,.5);
+}
+.section-h{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,4vw,56px);
+  font-weight:700;line-height:1.05;
+  color:#fff;letter-spacing:-.01em;
+  margin-bottom:18px;
+}
+.section-h em{font-style:italic;color:var(--gold);}
+.section-p{font-size:15px;color:var(--muted);line-height:1.85;max-width:520px;}
+
+/* ─── TAPAS HIGHLIGHT ─── */
+#tapas{background:var(--dark);}
+.tapas-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;margin-top:64px;
+}
+.tapa-card{
+  background:var(--surface);
+  padding:44px 40px;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.tapa-card.big{grid-row:span 2;}
+.tapa-card:hover{background:var(--surface2);}
+.tapa-card::before{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--amber));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s ease;
+}
+.tapa-card:hover::before{transform:scaleX(1);}
+.tapa-emoji{font-size:44px;margin-bottom:20px;display:block;}
+.tapa-name{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;
+  color:#fff;margin-bottom:10px;
+  letter-spacing:-.01em;
+}
+.tapa-name.big{font-size:32px;}
+.tapa-desc{font-size:14px;color:var(--muted);line-height:1.7;}
+.tapa-price{
+  display:inline-block;
+  margin-top:18px;
+  font-size:13px;font-weight:600;
+  color:var(--gold2);
+  letter-spacing:.06em;
+}
+
+/* ─── AMBIENTE ─── */
+#ambiente{background:var(--black);}
+.amb-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  margin-top:32px;
+}
+.amb-features{
+  display:flex;flex-direction:column;gap:0;
+  margin-top:32px;
+}
+.amb-feat{
+  display:flex;gap:20px;
+  padding:24px 0;
+  border-bottom:1px solid var(--border);
+  transition:padding-left .3s ease;
+}
+.amb-feat:hover{padding-left:8px;}
+.amb-feat:first-child{border-top:1px solid var(--border);}
+.feat-icon{
+  width:44px;height:44px;flex-shrink:0;
+  background:rgba(212,160,23,.08);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  transition:background .3s;
+}
+.amb-feat:hover .feat-icon{background:rgba(212,160,23,.18);}
+.feat-title{font-weight:600;font-size:15px;color:#fff;margin-bottom:5px;}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* VISUAL BLOCK */
+.amb-visual{
+  position:relative;
+  height:520px;
+}
+.av-main{
+  position:absolute;
+  inset:0;
+  background:var(--surface);
+  border-radius:12px;
+  border:1px solid var(--border);
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.av-main-inner{text-align:center;}
+.av-bigfont{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(80px,12vw,130px);
+  font-weight:900;font-style:italic;
+  color:rgba(212,160,23,.1);
+  line-height:1;letter-spacing:-.03em;
+}
+.av-stamp{
+  position:absolute;bottom:-16px;right:-16px;
+  width:120px;height:120px;
+  background:var(--gold);
+  border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:4px solid var(--black);
+}
+.av-stamp-num{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:900;
+  color:var(--black);line-height:1;
+}
+.av-stamp-label{
+  font-size:9px;font-weight:700;
+  color:rgba(0,0,0,.65);
+  letter-spacing:.1em;text-transform:uppercase;
+  text-align:center;
+  line-height:1.3;
+}
+.av-float{
+  position:absolute;top:-20px;left:-20px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 20px;
+}
+.avf-label{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+.avf-val{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;}
+
+/* ─── REVIEWS ─── */
+#resenas{background:var(--dark);}
+.rev-stars-big{
+  display:flex;align-items:baseline;gap:16px;
+  margin-bottom:56px;
+}
+.rev-num{
+  font-family:'Playfair Display',serif;
+  font-size:72px;font-weight:700;color:#fff;line-height:1;
+}
+.rev-right .stars{color:var(--gold);font-size:22px;letter-spacing:4px;}
+.rev-right p{font-size:14px;color:var(--muted);margin-top:6px;}
+.rev-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+}
+.rev-card{
+  background:var(--surface);padding:32px;
+  border:1px solid var(--border);
+  transition:background .3s,transform .3s;
+  position:relative;overflow:hidden;
+}
+.rev-card:hover{background:var(--surface2);transform:translateY(-4px);}
+.rev-card::before{
+  content:'\201C';
+  position:absolute;top:-10px;right:20px;
+  font-family:'Playfair Display',serif;
+  font-size:100px;font-weight:900;
+  color:rgba(212,160,23,.05);
+  line-height:1;
+}
+.rev-stars-sm{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:14px;}
+.rev-text{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:20px;font-style:italic;}
+.rev-author{display:flex;align-items:center;gap:12px;}
+.rev-av{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(212,160,23,.15);
+  border:1px solid rgba(212,160,23,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:var(--gold);
+}
+.rev-name{font-weight:600;font-size:14px;color:#fff;}
+.rev-meta{font-size:11px;color:var(--muted);}
+
+/* ─── INFO / HORARIOS ─── */
+#info{background:var(--black);}
+.info-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;margin-top:64px;
+}
+.info-block{
+  background:var(--surface);
+  padding:44px;
+}
+.info-block-title{
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:700;color:#fff;
+  margin-bottom:28px;
+  display:flex;align-items:center;gap:14px;
+}
+.info-block-title span{color:var(--gold);}
+.contact-row{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 0;border-bottom:1px solid var(--border);
+  font-size:14px;text-decoration:none;color:var(--text);
+  transition:color .2s;
+}
+.contact-row:hover{color:var(--gold2);}
+.contact-icon{font-size:18px;width:22px;text-align:center;}
+.hora-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+.hora-day{color:var(--muted);}
+.hora-time{color:#fff;font-weight:500;}
+.hora-status{
+  font-size:11px;font-weight:600;
+  color:var(--gold);
+  background:rgba(212,160,23,.1);
+  border:1px solid rgba(212,160,23,.2);
+  padding:3px 10px;border-radius:20px;
+  letter-spacing:.06em;
+}
+.hora-status.closed{
+  color:rgba(255,255,255,.3);
+  background:rgba(255,255,255,.04);
+  border-color:rgba(255,255,255,.07);
+}
+
+/* ─── CTA FINAL ─── */
+#cta{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  text-align:center;padding:100px 60px;
+}
+.cta-big{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,6vw,88px);
+  font-weight:900;font-style:italic;
+  color:#fff;line-height:.95;
+  margin-bottom:28px;
+  letter-spacing:-.02em;
+}
+.cta-big em{color:var(--gold);font-style:italic;}
+.cta-sub{font-size:16px;color:var(--muted);margin-bottom:44px;}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--border);
+  padding:36px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:20px;
+}
+.foot-logo{
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:700;color:#fff;
+}
+.foot-logo span{color:var(--gold);}
+.foot-copy{font-size:12px;color:rgba(255,255,255,.2);}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ─── ANIMS ─── */
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ─── MOBILE ─── */
+@media(max-width:900px){
+  nav{padding:16px 24px;}
+  nav ul{display:none;}
+  section{padding:72px 24px;}
+  .hero-inner{grid-template-columns:1fr;padding:120px 24px 60px;}
+  .hero-card{display:none;}
+  .tapas-grid{grid-template-columns:1fr;}
+  .tapa-card.big{grid-row:span 1;}
+  .amb-layout{grid-template-columns:1fr;}
+  .amb-visual{display:none;}
+  .rev-grid{grid-template-columns:1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Fíjate <span>Tú</span></div>
+  <div class="loader-tagline">Bar · Tapas · Pinchos · Abrera</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="lbar"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">Fíjate <span>Tú</span></div>
+  <ul>
+    <li><a href="#tapas">Carta</a></li>
+    <li><a href="#ambiente">Ambiente</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#info" class="nav-cta">Llamar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-bg-text">Bar</div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">🍺 Bar de Tapas · Abrera, Barcelona</div>
+      <h1 class="hero-title">
+        El bar de<br>
+        <em>toda la vida.</em>
+      </h1>
+      <p class="hero-desc">Pinchos, tapas, bocatas y buena compañía en el corazón de Abrera. Desde el desayuno hasta la última caña. Donde el trato es siempre lo primero.</p>
+      <div class="hero-btns">
+        <a href="tel:+34669896559" class="btn-gold">📞 Reserva tu mesa</a>
+        <a href="#tapas" class="btn-outline">Ver la carta</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hcard-rating">
+        <div>
+          <div class="hcard-num">3,7</div>
+          <div class="hcard-stars">★★★★☆</div>
+          <div class="hcard-count">89 reseñas en Google</div>
+        </div>
+      </div>
+      <div class="hcard-divider"></div>
+      <div class="hcard-info">
+        <div class="hcard-row">
+          <div class="hcard-icon">📍</div>
+          <div>
+            <div class="hcard-label">Dirección</div>
+            Carrer Rosers, 58 · Abrera
+          </div>
+        </div>
+        <div class="hcard-row">
+          <div class="hcard-icon">🕐</div>
+          <div>
+            <div class="hcard-label">Horario</div>
+            07:00 – 23:00 · Todos los días
+          </div>
+        </div>
+        <div class="hcard-row">
+          <div class="hcard-icon">💶</div>
+          <div>
+            <div class="hcard-label">Precio medio</div>
+            1 – 20 € por persona
+          </div>
+        </div>
+        <div class="hcard-row">
+          <div class="hcard-icon">📞</div>
+          <div>
+            <div class="hcard-label">Teléfono</div>
+            669 89 65 59
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker">
+    <div class="ticker-item"><span>🍺 Cañas Frías</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🥪 Bocata de Beicon y Queso</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🍤 Gambas a la Plancha</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🐷 Cochinillo con Patatas</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🍢 Pinchos del Día</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🦑 Sepia a la Plancha</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>☕ Abierto desde las 7:00</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🍺 Cañas Frías</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🥪 Bocata de Beicon y Queso</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🍤 Gambas a la Plancha</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🐷 Cochinillo con Patatas</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🍢 Pinchos del Día</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>🦑 Sepia a la Plancha</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span>☕ Abierto desde las 7:00</span><span class="ticker-dot"></span></div>
+  </div>
+</div>
+
+<!-- TAPAS -->
+<section id="tapas">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Lo que nos piden siempre</p>
+      <h2 class="section-h">Los <em>imprescindibles</em></h2>
+      <p class="section-p">Platos que los clientes repiten semana a semana. Elaborados al momento, con producto fresco y generoso.</p>
+    </div>
+    <div class="tapas-grid reveal">
+      <div class="tapa-card big">
+        <span class="tapa-emoji">🐷</span>
+        <div class="tapa-name big">Cochinillo con Patatas Fritas</div>
+        <p class="tapa-desc">El plato estrella de la casa. Cochinillo tierno con piel crujiente, acompañado de patatas fritas caseras. Un clásico que no puede faltar.</p>
+        <span class="tapa-price">Plato del día</span>
+      </div>
+      <div class="tapa-card">
+        <span class="tapa-emoji">🥪</span>
+        <div class="tapa-name">Bocata de Beicon y Queso</div>
+        <p class="tapa-desc">Pan crujiente, beicon dorado y queso fundido. El bocata perfecto para cualquier hora del día.</p>
+        <span class="tapa-price">Económico</span>
+      </div>
+      <div class="tapa-card">
+        <span class="tapa-emoji">🍤</span>
+        <div class="tapa-name">Gambas a la Plancha</div>
+        <p class="tapa-desc">Gambas frescas a la plancha con un toque de ajo y perejil. Producto del mar con todo el sabor.</p>
+        <span class="tapa-price">Ración</span>
+      </div>
+      <div class="tapa-card">
+        <span class="tapa-emoji">🦑</span>
+        <div class="tapa-name">Sepia a la Plancha</div>
+        <p class="tapa-desc">"Muy buena la sepia" — dicen los clientes habituales. Tierna, bien sazonada y a la plancha perfecta.</p>
+        <span class="tapa-price">Ración</span>
+      </div>
+      <div class="tapa-card">
+        <span class="tapa-emoji">🌭</span>
+        <div class="tapa-name">Choricitos al Vino</div>
+        <p class="tapa-desc">De los pocos bares que todavía ponen tapa. Choricitos muy buenos que el barrio agradece.</p>
+        <span class="tapa-price">Tapa incluida</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIENTE -->
+<section id="ambiente">
+  <div class="section-inner">
+    <div class="amb-layout">
+      <div>
+        <div class="reveal">
+          <p class="section-eyebrow">El espíritu del barrio</p>
+          <h2 class="section-h">Bar de <em>pueblo.</em><br>Sin pretensiones.</h2>
+          <p class="section-p">Cerca del mercado municipal de Abrera. Un rincón donde el ambiente es siempre bueno y tranquilo, y el trato personal marca la diferencia.</p>
+        </div>
+        <div class="amb-features reveal">
+          <div class="amb-feat">
+            <div class="feat-icon">☀️</div>
+            <div>
+              <div class="feat-title">Abierto desde las 7 de la mañana</div>
+              <p class="feat-desc">Para el primer café del día hasta la última caña de la noche. Horario flexible para todos.</p>
+            </div>
+          </div>
+          <div class="amb-feat">
+            <div class="feat-icon">🍺</div>
+            <div>
+              <div class="feat-title">Tapas con cada consumición</div>
+              <p class="feat-desc">Tradición que se mantiene. De los pocos bares que siguen poniendo tapa con la bebida.</p>
+            </div>
+          </div>
+          <div class="amb-feat">
+            <div class="feat-icon">👨‍👩‍👧</div>
+            <div>
+              <div class="feat-title">Ambiente tranquilo y familiar</div>
+              <p class="feat-desc">Ideal para ir a tomar algo después del mercado, o para quedarse a comer sin prisas.</p>
+            </div>
+          </div>
+          <div class="amb-feat">
+            <div class="feat-icon">❄️</div>
+            <div>
+              <div class="feat-title">Aire acondicionado</div>
+              <p class="feat-desc">Fresco en verano, para disfrutar de las tapas y las cañas con comodidad todo el año.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="amb-visual reveal">
+        <div class="av-main">
+          <div class="av-main-inner">
+            <div class="av-bigfont">Tapas</div>
+            <p style="font-size:13px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-top:8px;">Est. Abrera</p>
+          </div>
+        </div>
+        <div class="av-stamp">
+          <div class="av-stamp-num">7:00</div>
+          <div class="av-stamp-label">Abre<br>cada día</div>
+        </div>
+        <div class="av-float">
+          <div class="avf-label">Precio medio</div>
+          <div class="avf-val">1–20€</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Lo que dicen los clientes</p>
+      <h2 class="section-h">Opiniones <em>reales</em></h2>
+    </div>
+    <div class="rev-stars-big reveal">
+      <div class="rev-num">3,7</div>
+      <div class="rev-right">
+        <div class="stars">★★★★☆</div>
+        <p>89 reseñas en Google Maps · Abrera</p>
+      </div>
+    </div>
+    <div class="rev-grid reveal">
+      <div class="rev-card">
+        <div class="rev-stars-sm">★★★★★</div>
+        <p class="rev-text">"Buen sitio para tomar unas cervezas y buenas tapas. Buen ambiente y buen trato."</p>
+        <div class="rev-author">
+          <div class="rev-av">C</div>
+          <div>
+            <div class="rev-name">Cliente habitual</div>
+            <div class="rev-meta">Google Maps · Abrera</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars-sm">★★★★★</div>
+        <p class="rev-text">"Muy buenos los pinchos y la sepia. De los mejores que he probado por la zona."</p>
+        <div class="rev-author">
+          <div class="rev-av">V</div>
+          <div>
+            <div class="rev-name">Visitante</div>
+            <div class="rev-meta">Google Maps · Abrera</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars-sm">★★★★★</div>
+        <p class="rev-text">"De los pocos bares que ponen tapa, unos choricitos muy buenos. Ambiente bueno y tranquilo, el camarero joven y agradable."</p>
+        <div class="rev-author">
+          <div class="rev-av">J</div>
+          <div>
+            <div class="rev-name">Jan Anton Villanueva</div>
+            <div class="rev-meta">Google Maps · hace 10 meses</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars-sm">★★★★★</div>
+        <p class="rev-text">"Camarera muy eficaz, atenta en todo momento. La comida ha estado bien, todo elaborado."</p>
+        <div class="rev-author">
+          <div class="rev-av">A</div>
+          <div>
+            <div class="rev-name">Ana V. · Local Guide</div>
+            <div class="rev-meta">Google Maps · 639 reseñas</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars-sm">★★★★☆</div>
+        <p class="rev-text">"Un bar de pueblo, cerca del mercado municipal de Abrera. Buena atención y ambiente agradable."</p>
+        <div class="rev-author">
+          <div class="rev-av">H</div>
+          <div>
+            <div class="rev-name">Henry Luis · Local Guide</div>
+            <div class="rev-meta">Google Maps · 238 reseñas</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card" style="background:rgba(212,160,23,.06);border-color:rgba(212,160,23,.2);">
+        <div style="font-size:32px;margin-bottom:12px;">🌟</div>
+        <p style="font-size:22px;font-weight:700;font-family:'Playfair Display',serif;color:#fff;margin-bottom:8px;">¿Ya has visitado?</p>
+        <p class="rev-text" style="font-style:normal;">Deja tu opinión en Google y ayuda a otros a descubrir el bar.</p>
+        <a href="https://maps.google.com/?q=Bar+Fijate+Tu+Abrera" target="_blank" class="btn-gold" style="display:inline-flex;margin-top:8px;font-size:12px;padding:10px 24px;">Escribir reseña</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Encuéntranos</p>
+      <h2 class="section-h">Contacto <em>y horarios</em></h2>
+    </div>
+    <div class="info-grid reveal">
+      <div class="info-block">
+        <div class="info-block-title"><span>📞</span> Contacto</div>
+        <a href="tel:+34669896559" class="contact-row">
+          <span class="contact-icon">📲</span>
+          <div>
+            <div style="font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;">Teléfono</div>
+            669 89 65 59
+          </div>
+        </a>
+        <div class="contact-row">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div style="font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;">Dirección</div>
+            Carrer Rosers, 58 · 08630 Abrera, Barcelona
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="contact-icon">💶</span>
+          <div>
+            <div style="font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;">Precio medio</div>
+            1 – 20 € por persona
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Carrer+Rosers+58+Abrera" target="_blank" class="btn-gold" style="display:inline-flex;margin-top:28px;font-size:12px;padding:12px 28px;">🗺️ Cómo llegar</a>
+      </div>
+      <div class="info-block">
+        <div class="info-block-title"><span>🕐</span> Horario</div>
+        <div class="hora-row"><span class="hora-day">Lunes</span><span class="hora-time">07:00 – 23:00</span><span class="hora-status">Abierto</span></div>
+        <div class="hora-row"><span class="hora-day">Martes</span><span class="hora-time">07:00 – 23:00</span><span class="hora-status">Abierto</span></div>
+        <div class="hora-row"><span class="hora-day">Miércoles</span><span class="hora-time">07:00 – 23:00</span><span class="hora-status">Abierto</span></div>
+        <div class="hora-row"><span class="hora-day">Jueves</span><span class="hora-time">07:00 – 23:00</span><span class="hora-status">Abierto</span></div>
+        <div class="hora-row"><span class="hora-day">Viernes</span><span class="hora-time">07:00 – 23:00</span><span class="hora-status">Abierto</span></div>
+        <div class="hora-row"><span class="hora-day">Sábado</span><span class="hora-time">07:00 – 23:00</span><span class="hora-status">Abierto</span></div>
+        <div class="hora-row" style="border-bottom:none"><span class="hora-day">Domingo</span><span class="hora-time">07:00 – 23:00</span><span class="hora-status">Abierto</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="reveal">
+    <p class="cta-big">¿Vienes a<br><em>tomarte algo?</em></p>
+    <p class="cta-sub">Carrer Rosers, 58 · Abrera · Abrimos a las 7:00</p>
+    <a href="tel:+34669896559" class="btn-gold" style="font-size:14px;padding:16px 44px;">📞 Llama ahora · 669 89 65 59</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Fíjate <span>Tú</span></div>
+  <div class="foot-copy">© 2025 Bar Fíjate Tú · Carrer Rosers 58, Abrera · Barcelona</div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.tapa-card,.rev-card,.amb-feat').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+// ── LOADER ──
+const bar = document.getElementById('lbar');
+const loader = document.getElementById('loader');
+let prog=0;
+const iv = setInterval(()=>{
+  prog += Math.random()*12+4;
+  if(prog>=100){prog=100;clearInterval(iv);}
+  bar.style.width=prog+'%';
+  if(prog===100){
+    setTimeout(()=>{
+      loader.classList.add('out');
+      setTimeout(()=>loader.style.display='none',700);
+    },320);
+  }
+},90);
+
+// ── NAV SCROLL ──
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ── REVEAL ──
+const revEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.08});
+revEls.forEach(el=>obs.observe(el));
+
+// ── PARALLAX HERO GLOW ──
+window.addEventListener('mousemove',e=>{
+  const glow = document.querySelector('.hero-glow');
+  if(!glow)return;
+  const x = (e.clientX/window.innerWidth)*20-10;
+  const y = (e.clientY/window.innerHeight)*20-10;
+  glow.style.transform=`translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+});
+</script>
+</body>
+</html>
